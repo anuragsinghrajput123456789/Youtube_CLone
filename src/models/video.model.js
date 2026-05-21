@@ -26,6 +26,10 @@ const videoSchema = new Schema({
         type: Number,
         default: 0
     },
+    category: {
+        type: String,
+        default: "Other"
+    },
     isPublished: {
         type: Boolean,
         default: false
@@ -33,7 +37,17 @@ const videoSchema = new Schema({
     owner: {
         type: Schema.Types.ObjectId,
         ref: "User",
-    }
+    },
+    comments: [
+        {
+            author: { type: String, required: true },
+            avatar: { type: String },
+            avatarBg: { type: String },
+            text: { type: String, required: true },
+            likes: { type: Number, default: 0 },
+            publishedAt: { type: Date, default: Date.now }
+        }
+    ]
 }, { timestamps: true })
 
 

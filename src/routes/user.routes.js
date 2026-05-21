@@ -3,7 +3,8 @@ import {
     loginUser,
     logoutUser,
     refreshAccessToken,
-    registerUser
+    registerUser,
+    getCurrentUser
 } from "../controllers/user.controller.js"
 
 import { upload } from "../middleware/multer.middleware.js"
@@ -21,11 +22,12 @@ router.post("/register",
     registerUser)
 
 
-router.route("/register").post(loginUser)
+router.route("/login").post(loginUser)
 
 
 //secured routes token verfication 
 router.route("/logout").post(verifyJWT, logoutUser)
+router.route("/current-user").get(verifyJWT, getCurrentUser)
 router.route("/refresh-token").post(refreshAccessToken)
 
 
