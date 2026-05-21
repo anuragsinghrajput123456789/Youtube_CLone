@@ -1,8 +1,23 @@
 # 🎨 AuraTube - Premium Multi-Theme MERN Streaming Platform
 
-AuraTube is a next-generation, high-fidelity YouTube clone built on the MERN (MongoDB, Express, React, Node) stack. Unlike standard video streaming clones, AuraTube integrates a powerful, dynamic visual customization engine—**"The Twist"**—allowing viewers to transform the entire atmospheric design, typography, glowing boundaries, and animation rates of the interface in real time.
+AuraTube is a next-generation, high-fidelity YouTube clone built on the MERN stack. Unlike standard video streaming clones, AuraTube integrates a powerful, dynamic visual customization engine—**"The Twist"**—allowing viewers to transform the entire atmospheric design, typography, glowing boundaries, and animation rates of the interface in real time.
 
 The system is engineered for resilience, featuring seamless offline fallback states that guarantee a fully operational experience even if the remote database cluster is temporarily sandboxed or offline.
+
+---
+
+## 🛡️ Technologies & Tech Stack Icons
+
+<p align="center">
+  <img src="https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black&style=for-the-badge" alt="React 18" />
+  <img src="https://img.shields.io/badge/Node.js-v18+-339933?logo=node.js&logoColor=white&style=for-the-badge" alt="Node JS" />
+  <img src="https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white&style=for-the-badge" alt="MongoDB Atlas" />
+  <img src="https://img.shields.io/badge/Express-5.x-000000?logo=express&logoColor=white&style=for-the-badge" alt="Express JS" />
+  <img src="https://img.shields.io/badge/Vite-8.x-646CFF?logo=vite&logoColor=white&style=for-the-badge" alt="Vite" />
+  <img src="https://img.shields.io/badge/JWT-SecureTokens-000000?logo=json-web-tokens&logoColor=white&style=for-the-badge" alt="JSON Web Tokens" />
+  <img src="https://img.shields.io/badge/CSS3-Vanilla-1572B6?logo=css3&logoColor=white&style=for-the-badge" alt="Vanilla CSS" />
+  <img src="https://img.shields.io/badge/JavaScript-ES6-F7DF1E?logo=javascript&logoColor=black&style=for-the-badge" alt="JavaScript ES6" />
+</p>
 
 ---
 
@@ -52,22 +67,25 @@ Transform the visual atmosphere of the streaming space instantly. Persistent bro
 
 ```text
 Youtube_Clone/
-├── package.json                   # Backend dependencies & boot scripts
-├── .env                           # MongoDB & Cloudinary configuration tokens
-├── src/                           # Backend Application Source
-│   ├── index.js                   # Server entry point (non-blocking DB connect)
-│   ├── app.js                     # Express configurations, CORS, & error middlewares
-│   ├── DB/
-│   │   └── connectDB.js           # MongoDB connection helper (asynchronous throws)
-│   ├── models/
-│   │   ├── user.model.js          # User schema (bcrypt hashing, JWT generations)
-│   │   └── video.model.js         # Video schema (with categories & comment arrays)
-│   ├── controllers/
-│   │   ├── user.controller.js     # Registrations, logins, sessions, and profile filters
-│   │   └── video.controller.js    # CRUD video listings, views counters, & comments
-│   └── routes/
-│       ├── user.routes.js         # Secured user session & registration routers
-│       └── video.routes.js        # Authenticated streams & commenting routers
+├── backend/                       # Backend Application Workspace
+│   ├── package.json               # Backend dependencies & boot scripts
+│   ├── .env                       # MongoDB & Cloudinary configuration tokens
+│   ├── src/                       # Backend Application Source
+│   │   ├── index.js               # Server entry point (non-blocking DB connect)
+│   │   ├── app.js                 # Express configurations, CORS, & error middlewares
+│   │   ├── DB/
+│   │   │   └── connectDB.js       # MongoDB connection helper (asynchronous throws)
+│   │   ├── models/
+│   │   │   ├── user.model.js      # User schema (bcrypt hashing, JWT generations)
+│   │   │   └── video.model.js     # Video schema (with categories & comment arrays)
+│   │   ├── controllers/
+│   │   │   ├── user.controller.js # Registrations, logins, sessions, and profile filters
+│   │   │   └── video.controller.js # CRUD video listings, views counters, & comments
+│   │   └── routes/
+│   │       ├── user.routes.js     # Secured user session & registration routers
+│   │       └── video.routes.js    # Authenticated streams & commenting routers
+│   └── public/                    # Temporary uploads pipeline
+│       └── temp/                  # Temp storage directory
 │
 └── frontend/                      # Client Application Workspace
     ├── package.json               # Frontend boot dependencies
@@ -97,7 +115,7 @@ Youtube_Clone/
 * A [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) cluster URL
 
 ### 2. Configure Environment variables
-Create a `.env` file in the **root** folder:
+Create a `.env` file in the **`backend`** folder:
 ```env
 PORT=3000
 MONGODB_URI=mongodb+srv://<username>:<password>@cluster.mongodb.net
@@ -114,6 +132,9 @@ CLOUDINARY_API_SECRET=your_cloudinary_secret
 ### 3. Launch Backend Server
 From the root directory, run:
 ```bash
+# Navigate to backend folder
+cd backend
+
 # Install backend dependencies
 npm install
 
